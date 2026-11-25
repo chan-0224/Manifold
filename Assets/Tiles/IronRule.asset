@@ -21,10 +21,16 @@ MonoBehaviour:
     - {fileID: -6760471406004971263, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
     - {fileID: -1555048745898646385, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
     - {fileID: 8769119812877717279, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: -6760471406004971263, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: -1555048745898646385, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: 8769119812877717279, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: -6760471406004971263, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: -1555048745898646385, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
+    - {fileID: 8769119812877717279, guid: 0f921844aaea4420782faadc6adb4299, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
-    m_PerlinScale: 0.5
+    m_PerlinScale: 0.61
     m_Output: 1
     m_ColliderType: 1
     m_RandomTransform: 2

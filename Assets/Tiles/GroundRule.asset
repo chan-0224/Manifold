@@ -18,14 +18,22 @@ MonoBehaviour:
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
+    - {fileID: 782434996, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
     - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
     - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
     - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
     - {fileID: 782434996, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 782434996, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
+    - {fileID: 1461525499, guid: 5275efcd8f88a4d218e3c3b03ef397b9, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
-    m_PerlinScale: 0.5
+    m_PerlinScale: 0.61
     m_Output: 1
     m_ColliderType: 1
     m_RandomTransform: 1
