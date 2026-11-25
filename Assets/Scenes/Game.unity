@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 263339383}
   - component: {fileID: 263339382}
   - component: {fileID: 263339384}
+  - component: {fileID: 263339385}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -300,6 +301,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 8
+--- !u!114 &263339385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263339379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25a27db7ad4b54eb996f640f93f00982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  downFrames:
+  - {fileID: -5367012122687361113, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: -1146242481, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: -1755802258, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  upFrames:
+  - {fileID: -1976284648, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: -1355820010, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: 2063337535, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  sideFrames:
+  - {fileID: -1001501686, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: 524666932, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  - {fileID: -1901162350, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
+  frameTime: 0.15
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
