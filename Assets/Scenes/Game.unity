@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 263339382}
   - component: {fileID: 263339384}
   - component: {fileID: 263339385}
+  - component: {fileID: 263339386}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -326,6 +327,20 @@ MonoBehaviour:
   - {fileID: 524666932, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
   - {fileID: -1901162350, guid: 3c3d1183d2b4b49f9835a3d06b21144d, type: 3}
   frameTime: 0.15
+--- !u!114 &263339386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263339379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df54f2a5465e546b3828f4fd4cb2a10a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManualMiner
+  mineTime: 1
+  reach: 2.5
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
