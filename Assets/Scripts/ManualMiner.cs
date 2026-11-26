@@ -1,5 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic;
+using UnityEngine.EventSystems;
+
 public class ManualMiner : MonoBehaviour
 {
     [SerializeField] private float mineTime = 1f;
@@ -7,8 +8,23 @@ public class ManualMiner : MonoBehaviour
 
     private float timer;
     private Vector2Int targetCell;
-    private Dictionary<OreType, int> mined = new Dictionary<OreType, int>();
+    private Inventory inventory;
 
+    void Awake()
+    {
+        inventory = GetComponent<Inventory>();
+    }
+
+    private ItemType ToItem(OreType ore)
+    {
+        if (ore == OreType.Iron) return ItemType.IronOre;
+        if (ore == OreType.Coal) return ItemType.Coal;
+        if (ore == OreType.Copper) return ItemType.CopperOre;
+        if (ore== OreType.Stone) return ItemType.Stone;
+        
+        return ItemType.None;
+    }
+    
     private void Update()
     {
         if (!Input.GetMouseButton(1))
@@ -16,6 +32,8 @@ public class ManualMiner : MonoBehaviour
             timer = 0;
             return;
         }
+        
+        if (EventSystem.current.IsPointerOverGameObject()) return;
         
         Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector2Int cell = MapManager.WorldToCell(world);
@@ -37,9 +55,8 @@ public class ManualMiner : MonoBehaviour
         if (timer > mineTime)
         {
             timer = 0;
-            if (!mined.ContainsKey(ore)) mined[ore] = 0;
-            mined[ore]++;
-            Debug.Log(ore + " " + mined[ore] + "개");
+            int left = inventory.Add(ToItem(ore), 1);
+            if (left > 0) Debug.Log("인벤토리 꽉 참");
         }
     }
 }
