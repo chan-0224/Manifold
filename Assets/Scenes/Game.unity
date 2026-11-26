@@ -17885,6 +17885,8 @@ GameObject:
   - component: {fileID: 1803960897}
   - component: {fileID: 1803960896}
   - component: {fileID: 1803960895}
+  - component: {fileID: 1803960900}
+  - component: {fileID: 1803960899}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -17977,6 +17979,34 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1803960899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803960894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6df3dcb0c05b47c99eafa47d0a31ccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindowToggle
+  window: {fileID: 60524235}
+--- !u!114 &1803960900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803960894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b20444befde84907bb03b4ca3681081, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
+  inventory: {fileID: 263339387}
+  slotPrefab: {fileID: 8369401545687667490, guid: 1163e2644f5ee4f6f95bd96767aac9e9, type: 3}
+  slotParent: {fileID: 630512236}
 --- !u!1 &1980010605
 GameObject:
   m_ObjectHideFlags: 0
