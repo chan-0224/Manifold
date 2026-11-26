@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1471178446861189374}
   - component: {fileID: 1833006030068534720}
   - component: {fileID: 910285407138419227}
+  - component: {fileID: 8369401545687667490}
   m_Layer: 5
   m_Name: Slot
   m_TagString: Untagged
@@ -122,6 +123,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8369401545687667490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3078153616231706779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fc7007b2139450086a810fe57e4894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSlotUI
+  icon: {fileID: 7608607157040659769}
+  countText: {fileID: 218886011843607173}
 --- !u!1 &6410677555600558038
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,7 +280,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3f346c34bfe344a558d0de723cb26463, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2073349373376539199, guid: 3f346c34bfe344a558d0de723cb26463, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
