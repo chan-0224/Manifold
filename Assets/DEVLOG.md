@@ -16,5 +16,5 @@
 <h3>11/26 (목)</h3>
 <p>2단계 시작. 인벤토리랑 제작창 UI 틀 만들고 아이템 아이콘 17개 그렸다. 처음엔 제작 버튼 글씨가 잘 안 보이고 버튼 9개가 패널에 다 안 들어가서 버튼 색 어둡게 하고 높이 줄임.</p>
 <p>ItemType, ItemStack, Recipe, RecipeBook 짰다. 레시피 옮겨 적다가 조립기에 철판 빼먹은 거 발견해서 넣음. Recipe는 Rider가 namespace 씌워서 만들어놔서 지웠다.</p>
-<p>Inventory 짰는데 처음에 Remove가 엉망이라 철판 하나 빼려고 해도 인벤토리가 통째로 날아갔다;; 종류 확인이랑 amount 줄이는 걸 빼먹어서였음. 고치고 넣기/빼기 테스트 다 통과.</p>
-<p>ManualMiner가 캔 광석을 Dictionary 대신 인벤토리에 넣게 바꿨다. UI 위에서 우클릭하면 안 캐지게 막음. Rider가 using UnityEditor 몰래 넣어놨던데 빌드하면 터진다고 해서 지웠다.</p>
+<p>Inventory 짰는데 처음에 Remove가 엉망이라 철판 하나 빼려고 해도 인벤토리가 통째로 날아갔는데;; 종류 확인이랑 amount 줄이는 걸 빼먹어서였음. 고치고 넣기/빼기 테스트 다 통과.</p>
+<p>ManualMiner가 캔 광석을 Dictionary 대신 인벤토리에 넣게 바꿨음. UI 위에서 우클릭하면 안 캐지게 막음. Rider가 using UnityEditor 몰래 넣어놨던데 빌드하면 터진다고 해서 지웠다.</p>
