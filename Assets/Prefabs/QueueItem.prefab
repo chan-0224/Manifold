@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 2095606318936699882}
   - component: {fileID: 1765261027444158639}
   - component: {fileID: 662031573318284954}
+  - component: {fileID: 6797212483986202093}
   m_Layer: 5
   m_Name: QueueItem
   m_TagString: Untagged
@@ -272,3 +273,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6797212483986202093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7794013069851980402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c7e9f71278654b8aaa920f54cc9ee07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QueueItemUI
+  icon: {fileID: 1795290003999526520}
+  progressBar: {fileID: 8631042679053679347}
+  button: {fileID: 662031573318284954}
