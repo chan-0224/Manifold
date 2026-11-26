@@ -159,7 +159,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1500, y: 600}
+  m_SizeDelta: {x: 1240, y: 640}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &60524237
 MonoBehaviour:
@@ -944,7 +944,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 24, y: -70}
-  m_SizeDelta: {x: 892, y: 276}
+  m_SizeDelta: {x: 600, y: 502}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &630512237
 MonoBehaviour:
@@ -966,10 +966,10 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 80, y: 80}
+  m_CellSize: {x: 90, y: 90}
   m_Spacing: {x: 8, y: 8}
   m_Constraint: 1
-  m_ConstraintCount: 10
+  m_ConstraintCount: 6
 --- !u!1 &657706878
 GameObject:
   m_ObjectHideFlags: 0
@@ -13356,8 +13356,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 28, y: 18}
-  m_SizeDelta: {x: 860, y: 40}
+  m_AnchoredPosition: {x: 28, y: 14}
+  m_SizeDelta: {x: 1180, y: 40}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1024227314
 MonoBehaviour:
@@ -17901,6 +17901,8 @@ GameObject:
   - component: {fileID: 1803960895}
   - component: {fileID: 1803960900}
   - component: {fileID: 1803960899}
+  - component: {fileID: 1803960902}
+  - component: {fileID: 1803960901}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -18021,6 +18023,37 @@ MonoBehaviour:
   inventory: {fileID: 263339387}
   slotPrefab: {fileID: 8369401545687667490, guid: 1163e2644f5ee4f6f95bd96767aac9e9, type: 3}
   slotParent: {fileID: 630512236}
+--- !u!114 &1803960901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803960894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6aa0771cceea44be932b6d780a3883b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraftQueueUI
+  craftingQueue: {fileID: 263339388}
+  itemPrefab: {fileID: 6797212483986202093, guid: f8ada53941cdc4ce19f3a0dc53165ef6, type: 3}
+  itemParent: {fileID: 569267626}
+--- !u!114 &1803960902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803960894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44150312ab2c845bd920d83ee2a415cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingUI
+  inventory: {fileID: 263339387}
+  craftingQueue: {fileID: 263339388}
+  buttonPrefab: {fileID: 2884659167286135438, guid: 038508ad6748743a587471243b57c9ba, type: 3}
+  buttonParent: {fileID: 2094723197}
 --- !u!1 &1980010605
 GameObject:
   m_ObjectHideFlags: 0
