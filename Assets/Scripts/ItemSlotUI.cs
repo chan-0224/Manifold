@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -7,8 +8,23 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 {
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI countText;
-
+    [SerializeField] private Button button;
+    
     private ItemStack current;
+    private int index;
+    private InventoryUI owner;
+
+    public void Setup(int index, InventoryUI owner)
+    {
+        this.index = index;
+        this.owner = owner;
+        button.onClick.AddListener(OnClick);
+    }
+
+    private void OnClick()
+    {
+        owner.OnSlotClicked(index);
+    }
     
     public void Show(ItemStack stack)
     {

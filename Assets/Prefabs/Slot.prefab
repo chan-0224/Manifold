@@ -137,6 +137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlotUI
   icon: {fileID: 7608607157040659769}
   countText: {fileID: 218886011843607173}
+  button: {fileID: 910285407138419227}
 --- !u!1 &6410677555600558038
 GameObject:
   m_ObjectHideFlags: 0
