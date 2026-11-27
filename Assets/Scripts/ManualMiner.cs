@@ -20,13 +20,21 @@ public class ManualMiner : MonoBehaviour
         if (ore == OreType.Iron) return ItemType.IronOre;
         if (ore == OreType.Coal) return ItemType.Coal;
         if (ore == OreType.Copper) return ItemType.CopperOre;
-        if (ore== OreType.Stone) return ItemType.Stone;
+        if (ore == OreType.Stone) return ItemType.Stone;
         
         return ItemType.None;
     }
     
     private void Update()
     {
+        Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2Int cell = MapManager.WorldToCell(world);
+
+        OreType hover = MapManager.Instance.GetOre(cell);
+        if (EventSystem.current.IsPointerOverGameObject()) { }
+        else if (hover != OreType.None) Tooltip.Instance.Show(ItemDatabase.Instance.GetName(ToItem(hover)));
+        else Tooltip.Instance.Hide();
+
         if (!Input.GetMouseButton(1))
         {
             timer = 0;
@@ -34,9 +42,6 @@ public class ManualMiner : MonoBehaviour
         }
         
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        
-        Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector2Int cell = MapManager.WorldToCell(world);
 
         if (cell != targetCell)
         {
