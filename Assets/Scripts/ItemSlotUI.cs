@@ -1,6 +1,6 @@
+using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -9,40 +9,45 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI countText;
     [SerializeField] private Button button;
-    
+
     private ItemStack current;
     private int index;
-    private InventoryUI owner;
+    private Action<int> onClick;
 
-    public void Setup(int index, InventoryUI owner)
+    public void Setup(int index, Action<int> onClick)
     {
         this.index = index;
-        this.owner = owner;
+        this.onClick = onClick;
         button.onClick.AddListener(OnClick);
     }
 
     private void OnClick()
     {
-        owner.OnSlotClicked(index);
+        onClick?.Invoke(index);
     }
-    
+
     public void Show(ItemStack stack)
     {
         current = stack;
-        
-        if (stack.IsEmpty)
+
+        if (stack == null || stack.IsEmpty)
         {
             icon.enabled = false;
             countText.text = "";
             return;
         }
-        else
-        {
-            icon.sprite = ItemDatabase.Instance.GetIcon(stack.type);
-            icon.enabled = true;
-        }
 
+        icon.sprite = ItemDatabase.Instance.GetIcon(stack.type);
+        icon.enabled = true;
         countText.text = stack.count.ToString();
+    }
+
+    public void ShowSingle(ItemType type)
+    {
+        current = type == ItemType.None ? null : new ItemStack { type = type, count = 1 };
+        icon.enabled = type != ItemType.None;
+        if (icon.enabled) icon.sprite = ItemDatabase.Instance.GetIcon(type);
+        countText.text = "";
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -55,4 +60,3 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         Tooltip.Instance.Hide();
     }
 }
-

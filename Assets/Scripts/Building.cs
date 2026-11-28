@@ -4,10 +4,12 @@ using UnityEngine;
 public abstract class Building : MonoBehaviour
 {
     [SerializeField] protected Transform art;
+    [SerializeField] private ItemType item;
 
     public Vector2Int Origin { get; private set; }
     public Vector2Int Size { get; private set; }
     public Direction Dir { get; private set; }
+    public ItemType Item => item;
 
     public virtual void Init(Vector2Int origin, Vector2Int size, Direction dir)
     {
@@ -19,17 +21,17 @@ public abstract class Building : MonoBehaviour
     }
 
     public virtual int Phase => 0;
-
     public abstract void OnTick();
 
     public virtual bool CanAccept(ItemType item) => false;
     public virtual void Insert(ItemType item) { }
     public virtual ItemType GetTakeable(ItemType filter) => ItemType.None;
     public virtual void Take(ItemType item) { }
-
     public virtual List<ItemStack> GetContents() => new List<ItemStack>();
+    public virtual bool CanDeconstruct => true;
 
     public virtual string DisplayName => "";
+    public virtual string InfoText => "";
     public virtual bool UsesFuel => false;
     public virtual float Fuel01 => 0f;
     public virtual ItemStack FuelSlot => null;
@@ -37,6 +39,10 @@ public abstract class Building : MonoBehaviour
     public virtual ItemStack[] InputSlots => new ItemStack[0];
     public virtual ItemStack OutputSlot => null;
     public virtual float Progress01 => 0f;
+    public virtual bool HasFilter => false;
+    public virtual bool HasRecipe => false;
+    public virtual bool HasStorage => false;
+    public virtual ItemStack[] StorageSlots => new ItemStack[0];
 
     protected virtual void OnDestroy()
     {

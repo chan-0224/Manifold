@@ -60,6 +60,28 @@ public class MapManager : MonoBehaviour
         return OreType.None;
     }
 
+    public OreType FirstOre(Vector2Int origin, Vector2Int size)
+    {
+        for (int x = origin.x; x < origin.x + size.x; x++)
+        {
+            for (int y = origin.y; y < origin.y + size.y; y++)
+            {
+                OreType ore = GetOre(new Vector2Int(x, y));
+                if (ore != OreType.None) return ore;
+            }
+        }
+        return OreType.None;
+    }
+
+    public static ItemType OreToItem(OreType ore)
+    {
+        if (ore == OreType.Iron) return ItemType.IronOre;
+        if (ore == OreType.Coal) return ItemType.Coal;
+        if (ore == OreType.Copper) return ItemType.CopperOre;
+        if (ore == OreType.Stone) return ItemType.Stone;
+        return ItemType.None;
+    }
+
     public Building GetBuilding(Vector2Int cell)
     {
         if (IsInside(cell)) return buildings[cell.x, cell.y];
@@ -78,7 +100,7 @@ public class MapManager : MonoBehaviour
                 if (obstacleTilemap != null && obstacleTilemap.GetTile(new Vector3Int(x, y, 0)) != null) 
                     return false;
 
-                if (buildings[x, y] != null) return false;
+                if (buildings[x, y] != null && !(buildings[x, y] is ItemPile)) return false;
             }
         }
         return true;

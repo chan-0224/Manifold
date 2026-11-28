@@ -9,6 +9,7 @@ public class TickManager : MonoBehaviour
 
     private List<Building> buildings = new List<Building>();
     private List<Building> toRemove = new List<Building>();
+    private List<Building> toAdd = new List<Building>();
     private float timer;
 
     private void Awake()
@@ -18,7 +19,7 @@ public class TickManager : MonoBehaviour
 
     public void Register(Building b)
     {
-        buildings.Add(b);
+        toAdd.Add(b);
     }
 
     public void Unregister(Building b)
@@ -38,16 +39,29 @@ public class TickManager : MonoBehaviour
 
     private void RunTick()
     {
-        for (int phase = 0; phase <= 2; phase++)
+        buildings.AddRange(toAdd);
+        toAdd.Clear();
+
+        for (int phase = 0; phase <= 1; phase++)
         {
             foreach (var b in buildings)
             {
                 if (b.Phase == phase) b.OnTick();
             }
         }
+
+        foreach (var b in buildings)
+        {
+            if (b is Belt belt) belt.ResetMoved();
+        }
+        foreach (var b in buildings)
+        {
+            if (b is Belt belt) belt.Step();
+        }
         for (int i = 0; i < toRemove.Count; i++)
         {
             buildings.Remove(toRemove[i]);
+            toAdd.Remove(toRemove[i]);
         }
         toRemove.Clear();
     }

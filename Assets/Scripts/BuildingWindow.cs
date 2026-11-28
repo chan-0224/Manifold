@@ -1,0 +1,272 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class BuildingWindow : MonoBehaviour
+{
+    public static BuildingWindow Instance;
+
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private Transform player;
+    [SerializeField] private float range = 12f;
+    [SerializeField] private GameObject characterWindow;
+    [SerializeField] private GameObject[] craftArea;
+    [SerializeField] private GameObject panel;
+    [SerializeField] private TextMeshProUGUI title;
+
+    [SerializeField] private GameObject infoSection;
+    [SerializeField] private TextMeshProUGUI infoText;
+
+    [SerializeField] private GameObject workSection;
+    [SerializeField] private ItemSlotUI[] inputSlots;
+    [SerializeField] private Image progressBar;
+    [SerializeField] private ItemSlotUI outputSlot;
+
+    [SerializeField] private GameObject fuelSection;
+    [SerializeField] private ItemSlotUI fuelSlot;
+    [SerializeField] private Image fuelBar;
+
+    [SerializeField] private GameObject filterSection;
+    [SerializeField] private Toggle filterToggle;
+    [SerializeField] private ItemSlotUI filterSlot;
+    [SerializeField] private TextMeshProUGUI filterHint;
+
+    [SerializeField] private GameObject recipeSection;
+    [SerializeField] private Transform recipeParent;
+    [SerializeField] private RecipeChoiceUI recipePrefab;
+
+    [SerializeField] private GameObject storageSection;
+    [SerializeField] private Transform storageParent;
+    [SerializeField] private ItemSlotUI slotPrefab;
+
+    private Building current;
+    private bool open;
+    private bool pickingFilter;
+    private List<ItemSlotUI> storageUIs = new List<ItemSlotUI>();
+    private List<RecipeChoiceUI> recipeUIs = new List<RecipeChoiceUI>();
+
+    public bool IsOpen => open;
+
+    private void Awake()
+    {
+        Instance = this;
+        panel.SetActive(false);
+    }
+
+    private void Start()
+    {
+        for (int i = 0; i < inputSlots.Length; i++)
+        {
+            inputSlots[i].Setup(i, OnInputClicked);
+        }
+        outputSlot.Setup(0, OnOutputClicked);
+        fuelSlot.Setup(0, OnFuelClicked);
+        filterSlot.Setup(0, OnFilterSlotClicked);
+        filterToggle.onValueChanged.AddListener(OnFilterToggled);
+
+        foreach (var recipe in RecipeBook.All)
+        {
+            if (!recipe.assembler) continue;
+            RecipeChoiceUI choice = Instantiate(recipePrefab, recipeParent);
+            choice.Setup(recipe, this);
+            recipeUIs.Add(choice);
+        }
+    }
+
+    public void Open(Building b)
+    {
+        current = b;
+        open = true;
+        pickingFilter = false;
+
+        characterWindow.SetActive(true);
+        foreach (var go in craftArea) go.SetActive(false);
+        panel.SetActive(true);
+
+        workSection.SetActive(b.HasWork);
+        fuelSection.SetActive(b.UsesFuel);
+        filterSection.SetActive(b.HasFilter);
+        recipeSection.SetActive(b.HasRecipe);
+        storageSection.SetActive(b.HasStorage);
+        infoSection.SetActive(b.InfoText != "");
+
+        if (b is Inserter inserter) filterToggle.SetIsOnWithoutNotify(inserter.UseFilter);
+
+        BuildStorage();
+        Refresh();
+    }
+
+    public void Close()
+    {
+        open = false;
+        current = null;
+        pickingFilter = false;
+        panel.SetActive(false);
+        foreach (var go in craftArea) go.SetActive(true);
+        characterWindow.SetActive(false);
+        ClearStorage();
+    }
+
+    private void Update()
+    {
+        if (!open) return;
+
+        if (current == null || !characterWindow.activeSelf ||
+            Vector2.Distance(player.position, current.transform.position) > range)
+        {
+            Close();
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            PauseMenu.EscFrame = Time.frameCount;
+            Close();
+            return;
+        }
+
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        title.text = current.DisplayName;
+
+        if (infoSection.activeSelf) infoText.text = current.InfoText;
+
+        if (workSection.activeSelf)
+        {
+            ItemStack[] inputs = current.InputSlots;
+            for (int i = 0; i < inputSlots.Length; i++)
+            {
+                bool show = i < inputs.Length;
+                inputSlots[i].gameObject.SetActive(show);
+                if (show) inputSlots[i].Show(inputs[i]);
+            }
+
+            progressBar.fillAmount = current.Progress01;
+
+            ItemStack output = current.OutputSlot;
+            outputSlot.gameObject.SetActive(output != null);
+            if (output != null) outputSlot.Show(output);
+        }
+
+        if (fuelSection.activeSelf)
+        {
+            fuelSlot.Show(current.FuelSlot);
+            fuelBar.fillAmount = current.Fuel01;
+        }
+
+        if (filterSection.activeSelf && current is Inserter inserter)
+        {
+            filterSlot.ShowSingle(inserter.FilterItem);
+            filterHint.text = pickingFilter ? "인벤토리에서 아이템을 고르세요" : "칸을 눌러 거를 아이템 지정";
+        }
+
+        if (recipeSection.activeSelf && current is Assembler assembler)
+        {
+            foreach (var choice in recipeUIs)
+            {
+                choice.SetSelected(choice.Recipe == assembler.CurrentRecipe);
+            }
+        }
+
+        if (storageSection.activeSelf)
+        {
+            ItemStack[] slots = current.StorageSlots;
+            for (int i = 0; i < storageUIs.Count && i < slots.Length; i++)
+            {
+                storageUIs[i].Show(slots[i]);
+            }
+        }
+    }
+
+    private void BuildStorage()
+    {
+        ClearStorage();
+        if (!current.HasStorage) return;
+
+        ItemStack[] slots = current.StorageSlots;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            ItemSlotUI ui = Instantiate(slotPrefab, storageParent);
+            ui.Setup(i, OnStorageClicked);
+            storageUIs.Add(ui);
+        }
+    }
+
+    private void ClearStorage()
+    {
+        foreach (var ui in storageUIs)
+        {
+            Destroy(ui.gameObject);
+        }
+        storageUIs.Clear();
+    }
+
+    public void InsertFromInventory(int index)
+    {
+        ItemStack stack = inventory.slots[index];
+        if (stack.IsEmpty) return;
+
+        if (pickingFilter && current is Inserter inserter)
+        {
+            inserter.FilterItem = stack.type;
+            inserter.UseFilter = true;
+            filterToggle.SetIsOnWithoutNotify(true);
+            pickingFilter = false;
+            return;
+        }
+
+        ItemType type = stack.type;
+        int have = inventory.Count(type);
+        int moved = 0;
+        while (moved < have && current.CanAccept(type))
+        {
+            current.Insert(type);
+            moved++;
+        }
+
+        if (moved > 0) inventory.Remove(type, moved);
+    }
+
+    private void OnInputClicked(int index)
+    {
+        ItemStack[] inputs = current.InputSlots;
+        if (index >= inputs.Length || inputs[index].IsEmpty) return;
+        inputs[index].count = inventory.Add(inputs[index].type, inputs[index].count);
+    }
+
+    private void OnOutputClicked(int index)
+    {
+        ItemStack output = current.OutputSlot;
+        if (output == null || output.IsEmpty) return;
+        output.count = inventory.Add(output.type, output.count);
+    }
+
+    private void OnFuelClicked(int index)
+    {
+        if (current is FueledBuilding fueled) fueled.TakeFuel(inventory);
+    }
+
+    private void OnFilterSlotClicked(int index)
+    {
+        pickingFilter = !pickingFilter;
+    }
+
+    private void OnFilterToggled(bool on)
+    {
+        if (current is Inserter inserter) inserter.UseFilter = on;
+    }
+
+    private void OnStorageClicked(int index)
+    {
+        if (current is Chest chest) chest.TakeSlot(index, inventory);
+    }
+
+    public void ChooseRecipe(Recipe recipe)
+    {
+        if (current is Assembler assembler) assembler.SetRecipe(recipe, inventory);
+    }
+}

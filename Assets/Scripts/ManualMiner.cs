@@ -5,42 +5,40 @@ public class ManualMiner : MonoBehaviour
 {
     [SerializeField] private float mineTime = 1f;
     [SerializeField] private float reach = 2.5f;
+    [SerializeField] private float removeTime = 0.5f;
+    [SerializeField] private float removeRange = 10f;
 
     private float timer;
     private Vector2Int targetCell;
     private Inventory inventory;
+    private BuildController buildController;
 
     void Awake()
     {
         inventory = GetComponent<Inventory>();
+        buildController = GetComponent<BuildController>();
     }
 
-    private ItemType ToItem(OreType ore)
-    {
-        if (ore == OreType.Iron) return ItemType.IronOre;
-        if (ore == OreType.Coal) return ItemType.Coal;
-        if (ore == OreType.Copper) return ItemType.CopperOre;
-        if (ore == OreType.Stone) return ItemType.Stone;
-        
-        return ItemType.None;
-    }
-    
     private void Update()
     {
+        if (Time.timeScale == 0f || DialogueManager.Busy) return;
+
         Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector2Int cell = MapManager.WorldToCell(world);
 
+        Building hoverBuilding = MapManager.Instance.GetBuilding(cell);
         OreType hover = MapManager.Instance.GetOre(cell);
         if (EventSystem.current.IsPointerOverGameObject()) { }
-        else if (hover != OreType.None) Tooltip.Instance.Show(ItemDatabase.Instance.GetName(ToItem(hover)));
+        else if (hoverBuilding != null) Tooltip.Instance.Show(hoverBuilding.DisplayName);
+        else if (hover != OreType.None) Tooltip.Instance.Show(ItemDatabase.Instance.GetName(MapManager.OreToItem(hover)));
         else Tooltip.Instance.Hide();
 
-        if (!Input.GetMouseButton(1))
+        if (!Input.GetMouseButton(1) || buildController.HasHand)
         {
             timer = 0;
             return;
         }
-        
+
         if (EventSystem.current.IsPointerOverGameObject()) return;
 
         if (cell != targetCell)
@@ -48,20 +46,53 @@ public class ManualMiner : MonoBehaviour
             timer = 0;
             targetCell = cell;
         }
-        
+
+        Building b = MapManager.Instance.GetBuilding(cell);
+        if (b != null)
+        {
+            RemoveBuilding(b);
+            return;
+        }
+
         OreType ore = MapManager.Instance.GetOre(cell);
         if (ore == OreType.None || Vector2.Distance(transform.position, MapManager.CellCenter(cell)) > reach)
         {
             return;
         }
-        
+
         timer += Time.deltaTime;
-        
+
         if (timer > mineTime)
         {
             timer = 0;
-            int left = inventory.Add(ToItem(ore), 1);
+            int left = inventory.Add(MapManager.OreToItem(ore), 1);
             if (left > 0) Debug.Log("인벤토리 꽉 참");
         }
+    }
+
+    private void RemoveBuilding(Building b)
+    {
+        if (Vector2.Distance(transform.position, b.transform.position) > removeRange) return;
+
+        if (b is ItemPile pile)
+        {
+            pile.PickUpAll(inventory);
+            return;
+        }
+
+        if (!b.CanDeconstruct) return;
+
+        timer += Time.deltaTime;
+        if (timer < removeTime) return;
+        timer = 0;
+
+        inventory.Add(b.Item, 1);
+        foreach (var stack in b.GetContents())
+        {
+            inventory.Add(stack.type, stack.count);
+        }
+
+        MapManager.Instance.SetArea(b.Origin, b.Size, null);
+        Destroy(b.gameObject);
     }
 }

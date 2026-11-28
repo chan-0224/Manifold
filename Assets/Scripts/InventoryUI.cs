@@ -12,13 +12,13 @@ public class InventoryUI : MonoBehaviour
     private void Start()
     {
         slotUIs = new ItemSlotUI[Inventory.SlotCount];
-        
+
         for (int i = 0; i < slotUIs.Length; i++)
         {
-            slotUIs[i] = Instantiate(slotPrefab, slotParent).GetComponent<ItemSlotUI>();
-            slotUIs[i].Setup(i, this);
+            slotUIs[i] = Instantiate(slotPrefab, slotParent);
+            slotUIs[i].Setup(i, OnSlotClicked);
         }
-        
+
         inventory.OnChanged += Refresh;
         Refresh();
     }
@@ -31,6 +31,12 @@ public class InventoryUI : MonoBehaviour
 
     public void OnSlotClicked(int index)
     {
+        if (BuildingWindow.Instance != null && BuildingWindow.Instance.IsOpen)
+        {
+            BuildingWindow.Instance.InsertFromInventory(index);
+            return;
+        }
+
         ItemStack stack = inventory.slots[index];
         if (!stack.IsEmpty)
             buildController.SetHand(stack.type);

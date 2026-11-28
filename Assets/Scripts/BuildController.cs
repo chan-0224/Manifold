@@ -20,11 +20,9 @@ public class BuildController : MonoBehaviour
     public void SetHand(ItemType item)
     {
         if (BuildingCatalog.Instance.Find(item) == null) return;
-
         hand = item;
         dir = Direction.Up;
         lastOrigin = new Vector2Int(-999, -999);
-
         handIcon.sprite = ItemDatabase.Instance.GetIcon(item);
     }
 
@@ -35,10 +33,17 @@ public class BuildController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || DialogueManager.Busy) return;
+
+        Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2Int cell = MapManager.WorldToCell(world);
+        bool overUI = EventSystem.current.IsPointerOverGameObject();
+
         if (hand == ItemType.None)
         {
             ghost.enabled = false;
             handIcon.enabled = false;
+            if (!overUI && Input.GetMouseButtonDown(0)) ClickBuilding(cell);
             return;
         }
 
@@ -47,10 +52,7 @@ public class BuildController : MonoBehaviour
         handIcon.enabled = true;
         handIcon.rectTransform.position = (Vector2)Input.mousePosition + new Vector2(24f, -24f);
 
-        Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector2Int cell = MapManager.WorldToCell(world);
         Vector2Int origin = cell - (entry.size - Vector2Int.one) / 2;
-
         Vector3 center = MapManager.AreaCenter(origin, entry.size);
 
         ghost.enabled = true;
@@ -69,14 +71,18 @@ public class BuildController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1))
         {
+            if (Input.GetKeyDown(KeyCode.Escape)) PauseMenu.EscFrame = Time.frameCount;
             ClearHand();
             return;
         }
 
-        if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButton(0) && canPlace && origin != lastOrigin)
+        if (!overUI && Input.GetMouseButton(0) && canPlace && origin != lastOrigin)
         {
+            if (!PickUpPiles(origin, entry.size)) return;
+
             inventory.Remove(hand, 1);
             BuildingCatalog.Instance.Spawn(entry.prefab, origin, entry.size, dir);
+            if (MissionManager.Instance != null) MissionManager.Instance.Report(ObjectiveType.Place, hand, 1);
             lastOrigin = origin;
 
             if (inventory.Count(hand) == 0)
@@ -84,5 +90,32 @@ public class BuildController : MonoBehaviour
                 ClearHand();
             }
         }
+    }
+
+    private void ClickBuilding(Vector2Int cell)
+    {
+        Building b = MapManager.Instance.GetBuilding(cell);
+        if (b == null) return;
+        if (Vector2.Distance(transform.position, b.transform.position) > buildRange) return;
+
+        if (b is ItemPile pile) pile.PickUpAll(inventory);
+        else BuildingWindow.Instance.Open(b);
+    }
+
+    private bool PickUpPiles(Vector2Int origin, Vector2Int size)
+    {
+        bool clear = true;
+        for (int x = origin.x; x < origin.x + size.x; x++)
+        {
+            for (int y = origin.y; y < origin.y + size.y; y++)
+            {
+                if (MapManager.Instance.GetBuilding(new Vector2Int(x, y)) is ItemPile pile)
+                {
+                    pile.PickUpAll(inventory);
+                    if (pile != null && MapManager.Instance.GetBuilding(new Vector2Int(x, y)) == pile) clear = false;
+                }
+            }
+        }
+        return clear;
     }
 }

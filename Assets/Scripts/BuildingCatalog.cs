@@ -14,6 +14,9 @@ public class BuildingCatalog : MonoBehaviour
     public static BuildingCatalog Instance;
 
     [SerializeField] private BuildingEntry[] entries;
+    [SerializeField] private ItemPile pilePrefab;
+
+    public ItemPile PilePrefab => pilePrefab;
 
     private void Awake()
     {
