@@ -12,7 +12,6 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private Image portrait;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI bodyText;
-    [SerializeField] private GameObject nextMark;
     [SerializeField] private Sprite[] clairePortraits;
     [SerializeField] private Sprite lucasPortrait;
     [SerializeField] private float charDelay = 0.03f;
@@ -86,7 +85,6 @@ public class DialogueManager : MonoBehaviour
 
         bodyText.text = "";
         bodyText.maxVisibleCharacters = 99999;
-        nextMark.SetActive(false);
         typing = StartCoroutine(TypeLine());
     }
 
@@ -109,7 +107,6 @@ public class DialogueManager : MonoBehaviour
         shownText = full;
         bodyText.text = full;
         isTyping = false;
-        nextMark.SetActive(true);
     }
 
     private string RandomNoise(int length)
@@ -163,7 +160,6 @@ public class DialogueManager : MonoBehaviour
                 shownText = lines[index].text;
                 bodyText.text = shownText;
                 isTyping = false;
-                nextMark.SetActive(true);
             }
             else
             {

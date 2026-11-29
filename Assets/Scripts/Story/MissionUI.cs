@@ -33,7 +33,7 @@ public class MissionUI : MonoBehaviour
             }
             else if (mm.IsActive(m, i))
             {
-                text += "· " + obj.text;
+                text += "- " + obj.text;
                 if (obj.required > 1) text += "  <color=#fdbe53>" + obj.current + "/" + obj.required + "</color>";
                 text += "\n";
             }

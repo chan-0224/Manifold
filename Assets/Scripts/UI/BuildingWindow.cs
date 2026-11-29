@@ -162,7 +162,7 @@ public class BuildingWindow : MonoBehaviour
         if (filterSection.activeSelf && current is Inserter inserter)
         {
             filterSlot.ShowSingle(inserter.FilterItem);
-            filterHint.text = pickingFilter ? "인벤토리에서 아이템을 누르세요" : "칸을 눌러 거를 아이템 지정";
+            filterHint.text = pickingFilter ? "아이템 선택" : "";
         }
 
         if (recipeSection.activeSelf && current is Assembler assembler)

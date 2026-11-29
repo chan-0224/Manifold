@@ -127,8 +127,8 @@ public class MissionManager : MonoBehaviour
             if (obj.type != ObjectiveType.Deliver) continue;
             text += ItemDatabase.Instance.GetName(obj.item) + "  " + obj.current + " / " + obj.required + "\n";
         }
-        if (text == "") return "지금은 납품할 게 없습니다";
-        return "필요한 납품\n" + text + "\n인벤토리 아이템을 눌러 넣기";
+        if (text == "") return "납품할 거 없음";
+        return "납품\n" + text.TrimEnd();
     }
 
     private void CheckComplete()
