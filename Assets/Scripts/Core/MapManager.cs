@@ -5,8 +5,8 @@ public class MapManager : MonoBehaviour
 {
     public static MapManager Instance;
 
-    public const int Width = 64;
-    public const int Height = 48;
+    public const int Width = 72;
+    public const int Height = 56;
     
     [SerializeField] private Tilemap oreTilemap;
     [SerializeField] private Tilemap obstacleTilemap;

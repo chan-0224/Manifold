@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ClaireHologram : Building
 {
-    [SerializeField] private Vector2Int startOrigin = new Vector2Int(26, 12);
+    [SerializeField] private Vector2Int startOrigin;
     [SerializeField] private SpriteRenderer holo;
     [SerializeField] private float bobSpeed = 2f;
     [SerializeField] private float bobHeight = 0.04f;
