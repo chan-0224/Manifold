@@ -39,6 +39,13 @@ public class TickManager : MonoBehaviour
 
     private void RunTick()
     {
+        for (int i = 0; i < toRemove.Count; i++)
+        {
+            buildings.Remove(toRemove[i]);
+            toAdd.Remove(toRemove[i]);
+        }
+        toRemove.Clear();
+
         buildings.AddRange(toAdd);
         toAdd.Clear();
 
@@ -58,11 +65,5 @@ public class TickManager : MonoBehaviour
         {
             if (b is Belt) ((Belt)b).Step();
         }
-        for (int i = 0; i < toRemove.Count; i++)
-        {
-            buildings.Remove(toRemove[i]);
-            toAdd.Remove(toRemove[i]);
-        }
-        toRemove.Clear();
     }
 }
