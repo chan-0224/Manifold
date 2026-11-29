@@ -108,6 +108,7 @@ public class DialogueManager : MonoBehaviour
             if (claire && i < full.Length && UnityEngine.Random.value < glitch * 0.3f)
                 text += "<color=#7fdcff>" + RandomNoise(UnityEngine.Random.Range(1, 3)) + "</color>";
             bodyText.text = text;
+            if (i % 3 == 0 && i < full.Length && full[i] != ' ') SoundManager.Instance.Play(SoundManager.Instance.type, 0.25f);
             yield return new WaitForSecondsRealtime(charDelay);
         }
 
@@ -143,7 +144,10 @@ public class DialogueManager : MonoBehaviour
         if (lines[index].speaker == Speaker.Claire)
         {
             if (burstTime <= 0f && UnityEngine.Random.value < glitch * 0.006f)
+            {
                 burstTime = UnityEngine.Random.Range(0.06f, 0.14f);
+                SoundManager.Instance.PlayRandom(SoundManager.Instance.glitch, 0.4f);
+            }
 
             if (burstTime > 0f)
             {

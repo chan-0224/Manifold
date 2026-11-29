@@ -66,6 +66,7 @@ public class CraftingQueue : MonoBehaviour
         if (timer >= current.craftTime)
         {
             inventory.Add(current.output, current.outputCount);
+            SoundManager.Instance.Play(SoundManager.Instance.craft, 0.5f);
             MissionManager.Instance.Report(ObjectiveType.Craft, current.output, current.outputCount);
             queue.RemoveAt(0);
             timer = 0f;

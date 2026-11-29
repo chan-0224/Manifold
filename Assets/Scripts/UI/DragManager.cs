@@ -110,6 +110,7 @@ public class DragManager : MonoBehaviour
 
     public void End()
     {
+        if (source != null) SoundManager.Instance.Play(SoundManager.Instance.drop, 0.6f);
         source = null;
         dragIcon.gameObject.SetActive(false);
     }

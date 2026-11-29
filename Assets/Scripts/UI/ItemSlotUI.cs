@@ -34,6 +34,7 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private void OnClick()
     {
+        SoundManager.Instance.Play(SoundManager.Instance.click, 0.6f);
         onClick?.Invoke(index);
     }
 

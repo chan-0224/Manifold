@@ -72,6 +72,7 @@ public class ManualMiner : MonoBehaviour
         {
             timer = 0;
             int left = inventory.Add(MapManager.OreToItem(ore), 1);
+            SoundManager.Instance.PlayRandom(SoundManager.Instance.mine, 0.6f);
             if (left > 0) Debug.Log("인벤토리 꽉 참");
         }
     }
@@ -83,6 +84,7 @@ public class ManualMiner : MonoBehaviour
         if (b is ItemPile)
         {
             ((ItemPile)b).PickUpAll(inventory);
+            SoundManager.Instance.Play(SoundManager.Instance.pickUp);
             return;
         }
 
@@ -100,6 +102,7 @@ public class ManualMiner : MonoBehaviour
             inventory.Add(stack.type, stack.count);
         }
 
+        SoundManager.Instance.Play(SoundManager.Instance.remove, 0.7f);
         MapManager.Instance.SetArea(b.Origin, b.Size, null);
         Destroy(b.gameObject);
     }
@@ -107,6 +110,7 @@ public class ManualMiner : MonoBehaviour
     private void LateUpdate()
     {
         laser.enabled = beam;
+        SoundManager.Instance.SetLaser(beam);
         if (!beam) return;
 
         Vector3 start = transform.position + new Vector3(0.15f, 0.1f, 0f);

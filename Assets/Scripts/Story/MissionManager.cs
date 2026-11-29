@@ -149,6 +149,7 @@ public class MissionManager : MonoBehaviour
         }
 
         finishing = true;
+        SoundManager.Instance.Play(SoundManager.Instance.mission);
         DialogueManager.Instance.Show(m.outro, NextMission);
     }
 

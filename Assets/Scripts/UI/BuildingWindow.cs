@@ -82,6 +82,7 @@ public class BuildingWindow : MonoBehaviour
         pickingFilter = false;
 
         characterWindow.SetActive(true);
+        SoundManager.Instance.Play(SoundManager.Instance.open, 0.6f);
         foreach (var go in craftArea) go.SetActive(false);
         panel.SetActive(true);
 

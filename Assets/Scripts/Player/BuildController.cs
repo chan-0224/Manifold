@@ -91,12 +91,18 @@ public class BuildController : MonoBehaviour
             return;
         }
 
+        if (!overUI && Input.GetMouseButtonDown(0) && !canPlace)
+        {
+            SoundManager.Instance.Play(SoundManager.Instance.error, 0.5f);
+        }
+
         if (!overUI && Input.GetMouseButton(0) && canPlace && origin != lastOrigin)
         {
             if (!PickUpPiles(origin, entry.size)) return;
 
             inventory.Remove(hand, 1);
             BuildingCatalog.Instance.Spawn(entry.prefab, origin, entry.size, dir);
+            SoundManager.Instance.Play(SoundManager.Instance.place, 0.7f);
             MissionManager.Instance.Report(ObjectiveType.Place, hand, 1);
             lastOrigin = origin;
 
@@ -113,7 +119,11 @@ public class BuildController : MonoBehaviour
         if (b == null) return;
         if (Vector2.Distance(transform.position, b.transform.position) > buildRange) return;
 
-        if (b is ItemPile) ((ItemPile)b).PickUpAll(inventory);
+        if (b is ItemPile)
+        {
+            ((ItemPile)b).PickUpAll(inventory);
+            SoundManager.Instance.Play(SoundManager.Instance.pickUp);
+        }
         else BuildingWindow.Instance.Open(b);
     }
 

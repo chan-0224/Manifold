@@ -30,6 +30,7 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         int times = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? 5 : 1;
         for (int i = 0; i < times; i++)
             craftingQueue.Enqueue(recipe);
+        SoundManager.Instance.Play(SoundManager.Instance.click);
     }
 
     public void Refresh()
