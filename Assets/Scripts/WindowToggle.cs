@@ -6,7 +6,15 @@ public class WindowToggle : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || DialogueManager.Busy) return;
+
         if (Input.GetKeyDown(KeyCode.E))
             window.SetActive(!window.activeSelf);
+
+        if (Input.GetKeyDown(KeyCode.Escape) && window.activeSelf && !BuildingWindow.Instance.IsOpen)
+        {
+            window.SetActive(false);
+            PauseMenu.EscFrame = Time.frameCount;
+        }
     }
 }
