@@ -16,6 +16,11 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    public void NotifyChanged()
+    {
+        OnChanged?.Invoke();
+    }
+
     public int Add(ItemType type, int amount)
     {
         foreach (var slot in slots)

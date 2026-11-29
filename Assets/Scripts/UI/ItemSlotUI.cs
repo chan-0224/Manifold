@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
 {
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI countText;
@@ -13,12 +14,22 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private ItemStack current;
     private int index;
     private Action<int> onClick;
+    private Action<int> onDrop;
+    private bool inventorySlot;
+    private bool draggable = true;
 
-    public void Setup(int index, Action<int> onClick)
+    public void Setup(int index, Action<int> onClick, Action<int> onDrop, bool inventorySlot)
     {
         this.index = index;
         this.onClick = onClick;
+        this.onDrop = onDrop;
+        this.inventorySlot = inventorySlot;
         button.onClick.AddListener(OnClick);
+    }
+
+    public void SetDraggable(bool on)
+    {
+        draggable = on;
     }
 
     private void OnClick()
@@ -50,8 +61,29 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         countText.text = "";
     }
 
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (!draggable) return;
+        DragManager.Instance.Begin(current, inventorySlot, eventData.button == PointerEventData.InputButton.Right);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        DragManager.Instance.End();
+    }
+
+    public void OnDrop(PointerEventData eventData)
+    {
+        onDrop?.Invoke(index);
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (DragManager.Instance != null && DragManager.Instance.Dragging) return;
         if (current != null && !current.IsEmpty) Tooltip.Instance.Show(ItemDatabase.Instance.GetName(current.type));
     }
 

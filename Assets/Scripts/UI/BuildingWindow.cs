@@ -58,11 +58,12 @@ public class BuildingWindow : MonoBehaviour
     {
         for (int i = 0; i < inputSlots.Length; i++)
         {
-            inputSlots[i].Setup(i, OnInputClicked);
+            inputSlots[i].Setup(i, OnInputClicked, OnSlotDropped, false);
         }
-        outputSlot.Setup(0, OnOutputClicked);
-        fuelSlot.Setup(0, OnFuelClicked);
-        filterSlot.Setup(0, OnFilterSlotClicked);
+        outputSlot.Setup(0, OnOutputClicked, OnSlotDropped, false);
+        fuelSlot.Setup(0, OnFuelClicked, OnSlotDropped, false);
+        filterSlot.Setup(0, OnFilterSlotClicked, OnSlotDropped, false);
+        filterSlot.SetDraggable(false);
         filterToggle.onValueChanged.AddListener(OnFilterToggled);
 
         foreach (var recipe in RecipeBook.All)
@@ -161,7 +162,7 @@ public class BuildingWindow : MonoBehaviour
         if (filterSection.activeSelf && current is Inserter inserter)
         {
             filterSlot.ShowSingle(inserter.FilterItem);
-            filterHint.text = pickingFilter ? "인벤토리에서 아이템을 고르세요" : "칸을 눌러 거를 아이템 지정";
+            filterHint.text = pickingFilter ? "인벤토리에서 아이템을 누르세요" : "칸을 눌러 거를 아이템 지정";
         }
 
         if (recipeSection.activeSelf && current is Assembler assembler)
@@ -191,7 +192,7 @@ public class BuildingWindow : MonoBehaviour
         for (int i = 0; i < slots.Length; i++)
         {
             ItemSlotUI ui = Instantiate(slotPrefab, storageParent);
-            ui.Setup(i, OnStorageClicked);
+            ui.Setup(i, OnStorageClicked, OnSlotDropped, false);
             storageUIs.Add(ui);
         }
     }
@@ -205,10 +206,10 @@ public class BuildingWindow : MonoBehaviour
         storageUIs.Clear();
     }
 
-    public void InsertFromInventory(int index)
+    public bool HandleInventoryClick(int index)
     {
         ItemStack stack = inventory.slots[index];
-        if (stack.IsEmpty) return;
+        if (stack.IsEmpty) return false;
 
         if (pickingFilter && current is Inserter inserter)
         {
@@ -216,19 +217,32 @@ public class BuildingWindow : MonoBehaviour
             inserter.UseFilter = true;
             filterToggle.SetIsOnWithoutNotify(true);
             pickingFilter = false;
-            return;
+            return true;
         }
 
-        ItemType type = stack.type;
-        int have = inventory.Count(type);
-        int moved = 0;
-        while (moved < have && current.CanAccept(type))
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
         {
-            current.Insert(type);
-            moved++;
+            int moved = 0;
+            while (moved < stack.count && current.CanAcceptManual(stack.type))
+            {
+                current.Insert(stack.type);
+                moved++;
+            }
+            if (moved > 0) inventory.Remove(stack.type, moved);
+            return true;
         }
 
-        if (moved > 0) inventory.Remove(type, moved);
+        return false;
+    }
+
+    public void OnDropToBuilding()
+    {
+        DragManager.Instance.DropOnBuilding(current);
+    }
+
+    private void OnSlotDropped(int index)
+    {
+        DragManager.Instance.DropOnBuilding(current);
     }
 
     private void OnInputClicked(int index)

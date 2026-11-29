@@ -27,7 +27,9 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void OnClick()
     {
-        craftingQueue.Enqueue(recipe);
+        int times = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? 5 : 1;
+        for (int i = 0; i < times; i++)
+            craftingQueue.Enqueue(recipe);
     }
 
     public void Refresh()

@@ -7,6 +7,8 @@ public class BuildController : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private SpriteRenderer ghost;
     [SerializeField] private Image handIcon;
+    [SerializeField] private SpriteRenderer takeMarker;
+    [SerializeField] private SpriteRenderer putMarker;
     [SerializeField] private float buildRange = 10f;
     [SerializeField] private Color okColor = new Color(0.5f, 1f, 0.5f, 0.6f);
     [SerializeField] private Color badColor = new Color(1f, 0.4f, 0.4f, 0.6f);
@@ -43,6 +45,8 @@ public class BuildController : MonoBehaviour
         {
             ghost.enabled = false;
             handIcon.enabled = false;
+            takeMarker.enabled = false;
+            putMarker.enabled = false;
             if (!overUI && Input.GetMouseButtonDown(0)) ClickBuilding(cell);
             return;
         }
@@ -59,6 +63,17 @@ public class BuildController : MonoBehaviour
         ghost.sprite = entry.prefab.GetComponentInChildren<SpriteRenderer>().sprite;
         ghost.transform.position = center;
         ghost.transform.rotation = Quaternion.Euler(0f, 0f, DirectionUtil.ToAngle(dir));
+
+        bool showIO = hand == ItemType.BurnerInserter;
+        takeMarker.enabled = showIO;
+        putMarker.enabled = showIO;
+        if (showIO)
+        {
+            Vector2Int forward = DirectionUtil.ToVector(dir);
+            takeMarker.transform.position = MapManager.CellCenter(origin - forward);
+            putMarker.transform.position = MapManager.CellCenter(origin + forward);
+            putMarker.transform.rotation = ghost.transform.rotation;
+        }
 
         bool canPlace = MapManager.Instance.CanPlace(origin, entry.size) &&
                         Vector2.Distance(transform.position, center) <= buildRange;

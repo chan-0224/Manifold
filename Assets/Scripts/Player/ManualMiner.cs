@@ -7,11 +7,14 @@ public class ManualMiner : MonoBehaviour
     [SerializeField] private float reach = 2.5f;
     [SerializeField] private float removeTime = 0.5f;
     [SerializeField] private float removeRange = 10f;
+    [SerializeField] private LineRenderer laser;
 
     private float timer;
     private Vector2Int targetCell;
     private Inventory inventory;
     private BuildController buildController;
+    private bool beam;
+    private Vector3 beamTarget;
 
     void Awake()
     {
@@ -21,6 +24,7 @@ public class ManualMiner : MonoBehaviour
 
     private void Update()
     {
+        beam = false;
         if (Time.timeScale == 0f || DialogueManager.Busy) return;
 
         Vector3 world = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -61,6 +65,8 @@ public class ManualMiner : MonoBehaviour
         }
 
         timer += Time.deltaTime;
+        beam = true;
+        beamTarget = MapManager.CellCenter(cell);
 
         if (timer > mineTime)
         {
@@ -83,6 +89,8 @@ public class ManualMiner : MonoBehaviour
         if (!b.CanDeconstruct) return;
 
         timer += Time.deltaTime;
+        beam = true;
+        beamTarget = b.transform.position;
         if (timer < removeTime) return;
         timer = 0;
 
@@ -94,5 +102,17 @@ public class ManualMiner : MonoBehaviour
 
         MapManager.Instance.SetArea(b.Origin, b.Size, null);
         Destroy(b.gameObject);
+    }
+
+    private void LateUpdate()
+    {
+        laser.enabled = beam;
+        if (!beam) return;
+
+        Vector3 start = transform.position + new Vector3(0.15f, 0.1f, 0f);
+        Vector3 end = beamTarget + (Vector3)(Random.insideUnitCircle * 0.12f);
+        laser.SetPosition(0, start);
+        laser.SetPosition(1, end);
+        laser.widthMultiplier = 0.09f + Mathf.Sin(Time.time * 50f) * 0.03f;
     }
 }

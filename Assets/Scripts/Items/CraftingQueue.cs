@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CraftingQueue : MonoBehaviour
 {
-    public const int MaxQueue = 5;
+    public const int MaxQueue = 100;
 
     public List<Recipe> queue = new List<Recipe>();
     public float progress;

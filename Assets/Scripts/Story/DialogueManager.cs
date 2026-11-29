@@ -24,6 +24,10 @@ public class DialogueManager : MonoBehaviour
     private bool isTyping;
     private int closedFrame = -1;
     private float glitch;
+    private float burstTime;
+    private string shownText;
+    private Vector2 portraitPos;
+    private const string Noise = "#%&*@$=+?/";
 
     public bool IsOpen { get; private set; }
     public static bool Busy => Instance != null && (Instance.IsOpen || Instance.closedFrame == Time.frameCount);
@@ -32,6 +36,7 @@ public class DialogueManager : MonoBehaviour
     {
         Instance = this;
         panel.SetActive(false);
+        portraitPos = portrait.rectTransform.anchoredPosition;
     }
 
     public void SetGlitch(float amount)
@@ -64,7 +69,7 @@ public class DialogueManager : MonoBehaviour
         Sprite face = null;
         if (line.speaker == Speaker.Claire)
         {
-            nameText.text = "클레어";
+            nameText.text = "클레어  <size=70%><color=#8b9bb4>C.L.A.I.R.E.</color></size>";
             int e = (int)line.expression;
             if (clairePortraits != null && e < clairePortraits.Length) face = clairePortraits[e];
         }
@@ -77,9 +82,10 @@ public class DialogueManager : MonoBehaviour
         portrait.sprite = face;
         portrait.enabled = face != null;
         portrait.color = Color.white;
+        portrait.rectTransform.anchoredPosition = portraitPos;
 
-        bodyText.text = line.text;
-        bodyText.maxVisibleCharacters = 0;
+        bodyText.text = "";
+        bodyText.maxVisibleCharacters = 99999;
         nextMark.SetActive(false);
         typing = StartCoroutine(TypeLine());
     }
@@ -87,27 +93,66 @@ public class DialogueManager : MonoBehaviour
     private IEnumerator TypeLine()
     {
         isTyping = true;
-        bodyText.ForceMeshUpdate();
-        int total = bodyText.textInfo.characterCount;
+        string full = lines[index].text;
+        bool claire = lines[index].speaker == Speaker.Claire;
 
-        for (int i = 0; i <= total; i++)
+        for (int i = 0; i <= full.Length; i++)
         {
-            bodyText.maxVisibleCharacters = i;
+            shownText = full.Substring(0, i);
+            string text = shownText;
+            if (claire && i < full.Length && UnityEngine.Random.value < glitch * 0.3f)
+                text += "<color=#7fdcff>" + RandomNoise(UnityEngine.Random.Range(1, 3)) + "</color>";
+            bodyText.text = text;
             yield return new WaitForSecondsRealtime(charDelay);
         }
 
+        shownText = full;
+        bodyText.text = full;
         isTyping = false;
         nextMark.SetActive(true);
+    }
+
+    private string RandomNoise(int length)
+    {
+        string s = "";
+        for (int i = 0; i < length; i++)
+            s += Noise[UnityEngine.Random.Range(0, Noise.Length)];
+        return s;
+    }
+
+    private string Scramble(string text)
+    {
+        char[] chars = text.ToCharArray();
+        int count = Mathf.Min(3, chars.Length);
+        for (int i = 0; i < count; i++)
+        {
+            int k = UnityEngine.Random.Range(0, chars.Length);
+            if (chars[k] != ' ') chars[k] = Noise[UnityEngine.Random.Range(0, Noise.Length)];
+        }
+        return new string(chars);
     }
 
     private void Update()
     {
         if (!IsOpen) return;
 
-        if (lines[index].speaker == Speaker.Claire && portrait.enabled)
+        if (lines[index].speaker == Speaker.Claire)
         {
-            bool flicker = UnityEngine.Random.value < glitch * 0.08f;
-            portrait.color = new Color(1f, 1f, 1f, flicker ? 0.35f : 1f);
+            if (burstTime <= 0f && UnityEngine.Random.value < glitch * 0.006f)
+                burstTime = UnityEngine.Random.Range(0.06f, 0.14f);
+
+            if (burstTime > 0f)
+            {
+                burstTime -= Time.unscaledDeltaTime;
+                portrait.rectTransform.anchoredPosition = portraitPos + new Vector2(UnityEngine.Random.Range(-8f, 8f), 0f);
+                portrait.color = new Color(0.75f, 0.95f, 1f, 0.8f);
+                if (!isTyping) bodyText.text = burstTime > 0f ? Scramble(shownText) : shownText;
+            }
+            else
+            {
+                portrait.rectTransform.anchoredPosition = portraitPos;
+                portrait.color = Color.white;
+            }
         }
 
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
@@ -115,7 +160,8 @@ public class DialogueManager : MonoBehaviour
             if (isTyping)
             {
                 StopCoroutine(typing);
-                bodyText.maxVisibleCharacters = 99999;
+                shownText = lines[index].text;
+                bodyText.text = shownText;
                 isTyping = false;
                 nextMark.SetActive(true);
             }

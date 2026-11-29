@@ -56,6 +56,14 @@ public class Assembler : FueledBuilding
         return inputs[i].count < recipe.inputCounts[i] * 2;
     }
 
+    public override bool CanAcceptManual(ItemType item)
+    {
+        if (item == ItemType.Coal) return base.CanAccept(item);
+        int i = InputIndex(item);
+        if (i < 0) return false;
+        return inputs[i].count < ItemStack.MaxStack;
+    }
+
     public override void Insert(ItemType item)
     {
         if (item == ItemType.Coal)

@@ -24,6 +24,7 @@ public abstract class Building : MonoBehaviour
     public abstract void OnTick();
 
     public virtual bool CanAccept(ItemType item) => false;
+    public virtual bool CanAcceptManual(ItemType item) => CanAccept(item);
     public virtual void Insert(ItemType item) { }
     public virtual ItemType GetTakeable(ItemType filter) => ItemType.None;
     public virtual void Take(ItemType item) { }

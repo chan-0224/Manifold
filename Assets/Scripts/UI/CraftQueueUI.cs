@@ -6,6 +6,7 @@ public class CraftQueueUI : MonoBehaviour
     [SerializeField] private CraftingQueue craftingQueue;
     [SerializeField] private QueueItemUI itemPrefab;
     [SerializeField] private Transform itemParent;
+    [SerializeField] private int maxShown = 10;
 
     private List<QueueItemUI> items = new List<QueueItemUI>();
 
@@ -20,11 +21,19 @@ public class CraftQueueUI : MonoBehaviour
         for (int i = 0; i < items.Count; i++)
             Destroy(items[i].gameObject);
         items.Clear();
-        for (int i = 0; i < craftingQueue.queue.Count; i++)
+
+        List<Recipe> queue = craftingQueue.queue;
+        int start = 0;
+        while (start < queue.Count && items.Count < maxShown)
         {
+            int end = start;
+            while (end + 1 < queue.Count && queue[end + 1] == queue[start]) end++;
+
             var item = Instantiate(itemPrefab, itemParent);
-            item.Setup(i, craftingQueue.queue[i], craftingQueue);
+            item.Setup(end, queue[start], craftingQueue, end - start + 1);
             items.Add(item);
+
+            start = end + 1;
         }
     }
 
