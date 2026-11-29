@@ -97,7 +97,7 @@ public class BuildController : MonoBehaviour
 
             inventory.Remove(hand, 1);
             BuildingCatalog.Instance.Spawn(entry.prefab, origin, entry.size, dir);
-            if (MissionManager.Instance != null) MissionManager.Instance.Report(ObjectiveType.Place, hand, 1);
+            MissionManager.Instance.Report(ObjectiveType.Place, hand, 1);
             lastOrigin = origin;
 
             if (inventory.Count(hand) == 0)

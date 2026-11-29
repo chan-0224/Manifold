@@ -84,7 +84,7 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (DragManager.Instance != null && DragManager.Instance.Dragging) return;
+        if (DragManager.Instance.Dragging) return;
         if (current != null && !current.IsEmpty) Tooltip.Instance.Show(ItemDatabase.Instance.GetName(current.type));
     }
 

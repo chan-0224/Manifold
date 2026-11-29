@@ -77,7 +77,7 @@ public class DialogueManager : MonoBehaviour
         {
             nameText.text = "클레어  <size=70%><color=#8b9bb4>C.L.A.I.R.E.</color></size>";
             int e = (int)line.expression;
-            if (clairePortraits != null && e < clairePortraits.Length) face = clairePortraits[e];
+            if (e < clairePortraits.Length) face = clairePortraits[e];
         }
         else
         {

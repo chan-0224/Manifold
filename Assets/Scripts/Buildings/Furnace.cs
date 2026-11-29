@@ -79,7 +79,6 @@ public class Furnace : FueledBuilding
 
     private void SetLit(bool lit)
     {
-        if (artRenderer == null) return;
         artRenderer.sprite = lit ? onSprite : offSprite;
     }
 

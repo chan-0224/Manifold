@@ -97,7 +97,7 @@ public class MapManager : MonoBehaviour
                 Vector2Int cell = new Vector2Int(x, y);
                 if (!IsInside(cell)) return false;
 
-                if (obstacleTilemap != null && obstacleTilemap.GetTile(new Vector3Int(x, y, 0)) != null) 
+                if (obstacleTilemap.GetTile(new Vector3Int(x, y, 0)) != null) 
                     return false;
 
                 if (buildings[x, y] != null && !(buildings[x, y] is ItemPile)) return false;

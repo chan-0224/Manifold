@@ -66,7 +66,7 @@ public class CraftingQueue : MonoBehaviour
         if (timer >= current.craftTime)
         {
             inventory.Add(current.output, current.outputCount);
-            if (MissionManager.Instance != null) MissionManager.Instance.Report(ObjectiveType.Craft, current.output, current.outputCount);
+            MissionManager.Instance.Report(ObjectiveType.Craft, current.output, current.outputCount);
             queue.RemoveAt(0);
             timer = 0f;
             progress = 0f;

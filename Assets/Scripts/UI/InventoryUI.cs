@@ -31,8 +31,7 @@ public class InventoryUI : MonoBehaviour
 
     private void OnSlotClicked(int index)
     {
-        if (BuildingWindow.Instance != null && BuildingWindow.Instance.IsOpen &&
-            BuildingWindow.Instance.HandleInventoryClick(index)) return;
+        if (BuildingWindow.Instance.IsOpen && BuildingWindow.Instance.HandleInventoryClick(index)) return;
 
         ItemStack stack = inventory.slots[index];
         if (!stack.IsEmpty)
