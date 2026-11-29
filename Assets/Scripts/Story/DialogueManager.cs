@@ -2,18 +2,14 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance;
 
     [SerializeField] private GameObject panel;
-    [SerializeField] private Image portrait;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI bodyText;
-    [SerializeField] private Sprite[] clairePortraits;
-    [SerializeField] private Sprite lucasPortrait;
     [SerializeField] private float charDelay = 0.03f;
 
     private DialogueLine[] lines;
@@ -25,7 +21,7 @@ public class DialogueManager : MonoBehaviour
     private float glitch;
     private float burstTime;
     private string shownText;
-    private Vector2 portraitPos;
+    private Vector2 textPos;
     private const string Noise = "#%&*@$=+?/";
 
     public bool IsOpen { get; private set; }
@@ -42,7 +38,7 @@ public class DialogueManager : MonoBehaviour
     {
         Instance = this;
         panel.SetActive(false);
-        portraitPos = portrait.rectTransform.anchoredPosition;
+        textPos = bodyText.rectTransform.anchoredPosition;
     }
 
     public void SetGlitch(float amount)
@@ -72,23 +68,11 @@ public class DialogueManager : MonoBehaviour
     {
         DialogueLine line = lines[index];
 
-        Sprite face = null;
-        if (line.speaker == Speaker.Claire)
-        {
-            nameText.text = "클레어  <size=70%><color=#8b9bb4>C.L.A.I.R.E.</color></size>";
-            int e = (int)line.expression;
-            if (e < clairePortraits.Length) face = clairePortraits[e];
-        }
-        else
-        {
-            nameText.text = "루카스";
-            face = lucasPortrait;
-        }
+        if (line.speaker == Speaker.Claire) nameText.text = "클레어  <size=70%><color=#8b9bb4>C.L.A.I.R.E.</color></size>";
+        else nameText.text = "루카스";
 
-        portrait.sprite = face;
-        portrait.enabled = face != null;
-        portrait.color = Color.white;
-        portrait.rectTransform.anchoredPosition = portraitPos;
+        bodyText.color = Color.white;
+        bodyText.rectTransform.anchoredPosition = textPos;
 
         bodyText.text = "";
         bodyText.maxVisibleCharacters = 99999;
@@ -152,14 +136,14 @@ public class DialogueManager : MonoBehaviour
             if (burstTime > 0f)
             {
                 burstTime -= Time.unscaledDeltaTime;
-                portrait.rectTransform.anchoredPosition = portraitPos + new Vector2(UnityEngine.Random.Range(-8f, 8f), 0f);
-                portrait.color = new Color(0.75f, 0.95f, 1f, 0.8f);
+                bodyText.rectTransform.anchoredPosition = textPos + new Vector2(UnityEngine.Random.Range(-4f, 4f), 0f);
+                bodyText.color = new Color(0.6f, 0.9f, 1f);
                 if (!isTyping) bodyText.text = burstTime > 0f ? Scramble(shownText) : shownText;
             }
             else
             {
-                portrait.rectTransform.anchoredPosition = portraitPos;
-                portrait.color = Color.white;
+                bodyText.rectTransform.anchoredPosition = textPos;
+                bodyText.color = Color.white;
             }
         }
 
