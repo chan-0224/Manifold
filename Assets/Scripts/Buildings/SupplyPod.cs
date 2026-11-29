@@ -20,5 +20,8 @@ public class SupplyPod : Chest
         }
     }
 
-    public override bool CanAccept(ItemType item) => false;
+    public override bool CanAccept(ItemType item)
+    {
+        return false;
+    }
 }

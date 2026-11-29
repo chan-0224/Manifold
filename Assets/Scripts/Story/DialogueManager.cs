@@ -29,7 +29,14 @@ public class DialogueManager : MonoBehaviour
     private const string Noise = "#%&*@$=+?/";
 
     public bool IsOpen { get; private set; }
-    public static bool Busy => Instance != null && (Instance.IsOpen || Instance.closedFrame == Time.frameCount);
+    public static bool Busy
+    {
+        get
+        {
+            if (Instance == null) return false;
+            return Instance.IsOpen || Instance.closedFrame == Time.frameCount;
+        }
+    }
 
     private void Awake()
     {

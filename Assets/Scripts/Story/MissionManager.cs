@@ -14,7 +14,14 @@ public class MissionManager : MonoBehaviour
 
     public event Action OnChanged;
 
-    public Mission Current => index < missions.Length ? missions[index] : null;
+    public Mission Current
+    {
+        get
+        {
+            if (index < missions.Length) return missions[index];
+            return null;
+        }
+    }
     public int Index => index;
     public int Count => missions.Length;
 

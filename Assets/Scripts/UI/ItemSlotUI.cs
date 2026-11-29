@@ -55,7 +55,8 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void ShowSingle(ItemType type)
     {
-        current = type == ItemType.None ? null : new ItemStack { type = type, count = 1 };
+        if (type == ItemType.None) current = null;
+        else current = new ItemStack(type, 1);
         icon.enabled = type != ItemType.None;
         if (icon.enabled) icon.sprite = ItemDatabase.Instance.GetIcon(type);
         countText.text = "";

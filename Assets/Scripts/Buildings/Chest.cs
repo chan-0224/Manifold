@@ -90,7 +90,7 @@ public class Chest : Building
         List<ItemStack> list = new List<ItemStack>();
         foreach (var slot in slots)
         {
-            if (!slot.IsEmpty) list.Add(new ItemStack { type = slot.type, count = slot.count });
+            if (!slot.IsEmpty) list.Add(new ItemStack(slot.type, slot.count));
         }
         return list;
     }

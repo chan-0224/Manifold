@@ -113,7 +113,7 @@ public class BuildController : MonoBehaviour
         if (b == null) return;
         if (Vector2.Distance(transform.position, b.transform.position) > buildRange) return;
 
-        if (b is ItemPile pile) pile.PickUpAll(inventory);
+        if (b is ItemPile) ((ItemPile)b).PickUpAll(inventory);
         else BuildingWindow.Instance.Open(b);
     }
 
@@ -124,8 +124,10 @@ public class BuildController : MonoBehaviour
         {
             for (int y = origin.y; y < origin.y + size.y; y++)
             {
-                if (MapManager.Instance.GetBuilding(new Vector2Int(x, y)) is ItemPile pile)
+                Building b = MapManager.Instance.GetBuilding(new Vector2Int(x, y));
+                if (b is ItemPile)
                 {
+                    ItemPile pile = (ItemPile)b;
                     pile.PickUpAll(inventory);
                     if (pile != null && MapManager.Instance.GetBuilding(new Vector2Int(x, y)) == pile) clear = false;
                 }

@@ -14,7 +14,7 @@ public class Furnace : FueledBuilding
 
     public override string DisplayName => "석재 용광로";
     public override bool HasWork => true;
-    public override ItemStack[] InputSlots => new[] { input };
+    public override ItemStack[] InputSlots => new ItemStack[] { input };
     public override ItemStack OutputSlot => output;
 
     public override float Progress01
@@ -98,8 +98,8 @@ public class Furnace : FueledBuilding
     public override List<ItemStack> GetContents()
     {
         List<ItemStack> list = base.GetContents();
-        if (!input.IsEmpty) list.Add(new ItemStack { type = input.type, count = input.count });
-        if (!output.IsEmpty) list.Add(new ItemStack { type = output.type, count = output.count });
+        if (!input.IsEmpty) list.Add(new ItemStack(input.type, input.count));
+        if (!output.IsEmpty) list.Add(new ItemStack(output.type, output.count));
         return list;
     }
 }

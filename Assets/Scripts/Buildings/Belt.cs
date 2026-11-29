@@ -11,7 +11,10 @@ public class Belt : Building
     public override string DisplayName => "운송 벨트";
     public override int Phase => 2;
 
-    public override bool CanAccept(ItemType i) => item == ItemType.None;
+    public override bool CanAccept(ItemType i)
+    {
+        return item == ItemType.None;
+    }
 
     public override void Insert(ItemType i)
     {
@@ -71,7 +74,7 @@ public class Belt : Building
     public override List<ItemStack> GetContents()
     {
         List<ItemStack> list = new List<ItemStack>();
-        if (item != ItemType.None) list.Add(new ItemStack { type = item, count = 1 });
+        if (item != ItemType.None) list.Add(new ItemStack(item, 1));
         return list;
     }
 }

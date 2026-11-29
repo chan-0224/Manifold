@@ -5,7 +5,7 @@ public abstract class FueledBuilding : Building
 {
     [SerializeField] protected int ticksPerCoal = 48;
 
-    protected ItemStack fuel = new ItemStack { type = ItemType.Coal };
+    protected ItemStack fuel = new ItemStack(ItemType.Coal, 0);
     protected int burnLeft;
 
     protected bool ConsumeFuel()
@@ -46,7 +46,7 @@ public abstract class FueledBuilding : Building
     public override List<ItemStack> GetContents()
     {
         List<ItemStack> list = new List<ItemStack>();
-        if (fuel.count > 0) list.Add(new ItemStack { type = ItemType.Coal, count = fuel.count });
+        if (fuel.count > 0) list.Add(new ItemStack(ItemType.Coal, fuel.count));
         return list;
     }
 

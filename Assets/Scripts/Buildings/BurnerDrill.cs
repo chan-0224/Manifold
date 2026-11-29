@@ -71,7 +71,7 @@ public class BurnerDrill : FueledBuilding
     public override List<ItemStack> GetContents()
     {
         List<ItemStack> list = base.GetContents();
-        if (holding != ItemType.None) list.Add(new ItemStack { type = holding, count = 1 });
+        if (holding != ItemType.None) list.Add(new ItemStack(holding, 1));
         return list;
     }
 }

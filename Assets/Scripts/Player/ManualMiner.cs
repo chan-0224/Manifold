@@ -80,9 +80,9 @@ public class ManualMiner : MonoBehaviour
     {
         if (Vector2.Distance(transform.position, b.transform.position) > removeRange) return;
 
-        if (b is ItemPile pile)
+        if (b is ItemPile)
         {
-            pile.PickUpAll(inventory);
+            ((ItemPile)b).PickUpAll(inventory);
             return;
         }
 

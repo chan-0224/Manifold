@@ -6,7 +6,14 @@ public class RepairPoint : Building
     [SerializeField] private Vector2Int size = new Vector2Int(3, 3);
 
     public override string DisplayName => "수리 지점";
-    public override string InfoText => MissionManager.Instance != null ? MissionManager.Instance.DeliveryText() : "";
+    public override string InfoText
+    {
+        get
+        {
+            if (MissionManager.Instance == null) return "";
+            return MissionManager.Instance.DeliveryText();
+        }
+    }
     public override bool CanDeconstruct => false;
 
     private void Start()

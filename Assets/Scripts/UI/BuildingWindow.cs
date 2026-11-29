@@ -92,7 +92,10 @@ public class BuildingWindow : MonoBehaviour
         storageSection.SetActive(b.HasStorage);
         infoSection.SetActive(b.InfoText != "");
 
-        if (b is Inserter inserter) filterToggle.SetIsOnWithoutNotify(inserter.UseFilter);
+        if (b is Inserter)
+        {
+            filterToggle.SetIsOnWithoutNotify(((Inserter)b).UseFilter);
+        }
 
         BuildStorage();
         Refresh();
@@ -159,14 +162,16 @@ public class BuildingWindow : MonoBehaviour
             fuelBar.fillAmount = current.Fuel01;
         }
 
-        if (filterSection.activeSelf && current is Inserter inserter)
+        if (filterSection.activeSelf && current is Inserter)
         {
+            Inserter inserter = (Inserter)current;
             filterSlot.ShowSingle(inserter.FilterItem);
             filterHint.text = pickingFilter ? "아이템 선택" : "";
         }
 
-        if (recipeSection.activeSelf && current is Assembler assembler)
+        if (recipeSection.activeSelf && current is Assembler)
         {
+            Assembler assembler = (Assembler)current;
             foreach (var choice in recipeUIs)
             {
                 choice.SetSelected(choice.Recipe == assembler.CurrentRecipe);
@@ -211,8 +216,9 @@ public class BuildingWindow : MonoBehaviour
         ItemStack stack = inventory.slots[index];
         if (stack.IsEmpty) return false;
 
-        if (pickingFilter && current is Inserter inserter)
+        if (pickingFilter && current is Inserter)
         {
+            Inserter inserter = (Inserter)current;
             inserter.FilterItem = stack.type;
             inserter.UseFilter = true;
             filterToggle.SetIsOnWithoutNotify(true);
@@ -261,7 +267,7 @@ public class BuildingWindow : MonoBehaviour
 
     private void OnFuelClicked(int index)
     {
-        if (current is FueledBuilding fueled) fueled.TakeFuel(inventory);
+        if (current is FueledBuilding) ((FueledBuilding)current).TakeFuel(inventory);
     }
 
     private void OnFilterSlotClicked(int index)
@@ -271,16 +277,16 @@ public class BuildingWindow : MonoBehaviour
 
     private void OnFilterToggled(bool on)
     {
-        if (current is Inserter inserter) inserter.UseFilter = on;
+        if (current is Inserter) ((Inserter)current).UseFilter = on;
     }
 
     private void OnStorageClicked(int index)
     {
-        if (current is Chest chest) chest.TakeSlot(index, inventory);
+        if (current is Chest) ((Chest)current).TakeSlot(index, inventory);
     }
 
     public void ChooseRecipe(Recipe recipe)
     {
-        if (current is Assembler assembler) assembler.SetRecipe(recipe, inventory);
+        if (current is Assembler) ((Assembler)current).SetRecipe(recipe, inventory);
     }
 }

@@ -10,14 +10,35 @@ public class Assembler : FueledBuilding
 
     public Recipe CurrentRecipe => recipe;
 
-    public override string DisplayName => recipe == null ? "조립기" : "조립기 - " + ItemDatabase.Instance.GetName(recipe.output);
+    public override string DisplayName
+    {
+        get
+        {
+            if (recipe == null) return "조립기";
+            return "조립기 - " + ItemDatabase.Instance.GetName(recipe.output);
+        }
+    }
     public override bool HasWork => true;
     public override bool HasRecipe => true;
     public override ItemStack[] InputSlots => inputs;
     public override ItemStack OutputSlot => output;
 
-    private int TicksNeeded => recipe == null ? 1 : Mathf.Max(1, Mathf.RoundToInt(recipe.craftTime / 0.25f));
-    public override float Progress01 => recipe == null ? 0f : progress / (float)TicksNeeded;
+    private int TicksNeeded
+    {
+        get
+        {
+            if (recipe == null) return 1;
+            return Mathf.Max(1, Mathf.RoundToInt(recipe.craftTime / 0.25f));
+        }
+    }
+    public override float Progress01
+    {
+        get
+        {
+            if (recipe == null) return 0f;
+            return progress / (float)TicksNeeded;
+        }
+    }
 
     public void SetRecipe(Recipe r, Inventory inv)
     {
@@ -32,7 +53,7 @@ public class Assembler : FueledBuilding
         inputs = new ItemStack[r.inputs.Length];
         for (int i = 0; i < inputs.Length; i++)
         {
-            inputs[i] = new ItemStack { type = r.inputs[i] };
+            inputs[i] = new ItemStack(r.inputs[i], 0);
         }
         output = new ItemStack();
         progress = 0;
@@ -116,9 +137,9 @@ public class Assembler : FueledBuilding
         List<ItemStack> list = base.GetContents();
         foreach (var stack in inputs)
         {
-            if (!stack.IsEmpty) list.Add(new ItemStack { type = stack.type, count = stack.count });
+            if (!stack.IsEmpty) list.Add(new ItemStack(stack.type, stack.count));
         }
-        if (!output.IsEmpty) list.Add(new ItemStack { type = output.type, count = output.count });
+        if (!output.IsEmpty) list.Add(new ItemStack(output.type, output.count));
         return list;
     }
 }

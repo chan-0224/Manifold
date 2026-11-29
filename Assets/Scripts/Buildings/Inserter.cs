@@ -83,7 +83,7 @@ public class Inserter : FueledBuilding
     public override List<ItemStack> GetContents()
     {
         List<ItemStack> list = base.GetContents();
-        if (held != ItemType.None) list.Add(new ItemStack { type = held, count = 1 });
+        if (held != ItemType.None) list.Add(new ItemStack(held, 1));
         return list;
     }
 }

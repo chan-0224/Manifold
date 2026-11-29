@@ -23,12 +23,28 @@ public abstract class Building : MonoBehaviour
     public virtual int Phase => 0;
     public abstract void OnTick();
 
-    public virtual bool CanAccept(ItemType item) => false;
-    public virtual bool CanAcceptManual(ItemType item) => CanAccept(item);
+    public virtual bool CanAccept(ItemType item)
+    {
+        return false;
+    }
+
+    public virtual bool CanAcceptManual(ItemType item)
+    {
+        return CanAccept(item);
+    }
+
     public virtual void Insert(ItemType item) { }
-    public virtual ItemType GetTakeable(ItemType filter) => ItemType.None;
+    public virtual ItemType GetTakeable(ItemType filter)
+    {
+        return ItemType.None;
+    }
+
     public virtual void Take(ItemType item) { }
-    public virtual List<ItemStack> GetContents() => new List<ItemStack>();
+    public virtual List<ItemStack> GetContents()
+    {
+        return new List<ItemStack>();
+    }
+
     public virtual bool CanDeconstruct => true;
 
     public virtual string DisplayName => "";

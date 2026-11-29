@@ -52,11 +52,11 @@ public class TickManager : MonoBehaviour
 
         foreach (var b in buildings)
         {
-            if (b is Belt belt) belt.ResetMoved();
+            if (b is Belt) ((Belt)b).ResetMoved();
         }
         foreach (var b in buildings)
         {
-            if (b is Belt belt) belt.Step();
+            if (b is Belt) ((Belt)b).Step();
         }
         for (int i = 0; i < toRemove.Count; i++)
         {
